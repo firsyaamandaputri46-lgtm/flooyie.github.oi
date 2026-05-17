@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>👸 Princess Quest – English Adventure!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Nunito:wght@400;600;700;800;900&family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="inggris.css" />
+</head>
+<body>
+
+  <!-- ===== SPLASH / HOME SCREEN ===== -->
+  <div id="screen-splash" class="screen active">
+    <canvas id="particle-canvas"></canvas>
+    <div class="splash-orbs">
+      <div class="orb orb1"></div>
+      <div class="orb orb2"></div>
+      <div class="orb orb3"></div>
+      <div class="orb orb4"></div>
+      <div class="orb orb5"></div>
+    </div>
+    <div class="floating-icons">
+      <span class="fi fi1">💖</span><span class="fi fi2">🌸</span>
+      <span class="fi fi3">✨</span><span class="fi fi4">🌟</span>
+      <span class="fi fi5">💫</span><span class="fi fi6">🌷</span>
+      <span class="fi fi7">⭐</span><span class="fi fi8">🎀</span>
+      <span class="fi fi9">🔮</span><span class="fi fi10">💎</span>
+    </div>
+
+    <div class="splash-content">
+      <!-- CREATOR CARD -->
+      <div class="creator-card">
+        <div class="creator-photo-frame">
+          <div class="photo-ring">
+            <img id="creator-photo" src="mandaa.jpeg" alt="Creator Photo"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="photo-fallback" style="display:none">
+              <span>👸</span>
+              <p>FOTO PENCIPTA</p>
+              <small>mandaa.jpeg</small>
+            </div>
+          </div>
+          <div class="photo-badge">✨</div>
+        </div>
+        <div class="creator-info">
+          <p class="creator-label">✨ Game Created by ✨</p>
+          <h2 class="creator-name">[ Firsya Amanda Putri ]</h2>
+          <p class="creator-class">💌 class TRPL - 2A 💌</p>
+        </div>
+      </div>
+
+      <!-- Game Title -->
+      <div class="title-block">
+        <div class="title-ornament">🌸 🏰 🌸</div>
+        <h1 class="game-title">Princess Quest</h1>
+        <p class="game-tagline">English Adventure</p>
+        <div class="title-ornament">🧟 ⚔️ 🧟</div>
+      </div>
+
+      <div class="splash-btns">
+        <button class="btn-play glow-pulse" onclick="GameEngine.startGame()">
+          <span class="btn-icon">▶</span> Play Now!
+        </button>
+        <button class="btn-howto" onclick="GameEngine.showHelp()">
+          ❓ How to Play
+        </button>
+      </div>
+
+      <div class="splash-tags">
+        <span class="tag">📚 5 Levels</span>
+        <span class="tag">⚔️ Battle Animations</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== HOW TO PLAY ===== -->
+  <div id="screen-help" class="screen">
+    <div class="help-wrap">
+      <div class="help-box">
+        <div class="help-header-deco">✨</div>
+        <h2 class="help-title">💖 How to Play 💖</h2>
+        <div class="help-grid">
+          <div class="help-card"><div class="hc-icon">🏰</div><h3>5 Levels</h3><p>Guide the princess through 5 dangerous worlds to reach the ultimate castle!</p></div>
+          <div class="help-card"><div class="hc-icon">⚔️</div><h3>Battle System</h3><p>Answer correctly → Princess attacks zombie! Answer wrong → Zombie strikes back!</p></div>
+          <div class="help-card"><div class="hc-icon">📝</div><h3>3 Questions/Level</h3><p>Each level has 3 multiple choice questions. Complete all to advance!</p></div>
+          <div class="help-card"><div class="hc-icon">📚</div><h3>English Skills</h3><p>Grammar, Listening, Word Order &amp; Error Recognition challenges await!</p></div>
+          <div class="help-card"><div class="hc-icon">🔊</div><h3>Listen &amp; Learn</h3><p>Listening questions play audio. Click 🔊 to hear English sentences aloud.</p></div>
+          <div class="help-card"><div class="hc-icon">❤️</div><h3>Lives Per Level</h3><p>You start with 3 lives per level. Lives are fully restored (back to 3) every time you advance to the next level!</p></div>
+        </div>
+        <div class="lives-preview">
+          <p class="lives-preview-title">💡 Lives Per Level:</p>
+          <div class="lives-preview-row"><span class="lp-lv">All Levels</span><span class="lp-hearts">❤️❤️❤️ (restored each level)</span></div>
+        </div>
+        <button class="btn-back" onclick="GameEngine.showSplash()">← Back to Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== LEVEL TRANSITION SCREEN ===== -->
+  <div id="screen-level" class="screen">
+    <div class="level-transition">
+      <div class="lt-stars" id="lt-stars"></div>
+      <div class="lt-content">
+        <div class="lt-badge" id="lt-badge">⚔️</div>
+        <h2 class="lt-title" id="lt-title">Level 1</h2>
+        <p class="lt-subtitle" id="lt-subtitle">The Haunted Forest</p>
+        <div class="lt-theme" id="lt-theme">Grammar Challenge</div>
+        <div class="lt-lives-info" id="lt-lives-info">❤️❤️❤️ Lives this level: 3</div>
+        <div class="lt-bar-wrap">
+          <div class="lt-bar" id="lt-bar"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== GAME SCREEN ===== -->
+  <div id="screen-game" class="screen">
+    <!-- HUD -->
+    <div class="game-hud">
+      <div class="hud-lives" id="hud-lives">
+        <span class="heart" id="h1">❤️</span>
+        <span class="heart" id="h2">❤️</span>
+        <span class="heart" id="h3">❤️</span>
+      </div>
+      <div class="hud-level">
+        <span class="hud-level-label" id="level-label">Level 1</span>
+        <div class="hud-level-dots" id="level-dots"></div>
+      </div>
+      <div class="hud-score">
+        <span class="score-star">⭐</span>
+        <span id="score-display">0</span>
+      </div>
+    </div>
+
+    <!-- BATTLE ARENA -->
+    <div class="game-world" id="game-world">
+      <div class="sky-bg" id="sky-bg"></div>
+      <div class="env-layer" id="env-layer"></div>
+      <div class="ground-wrap">
+        <div class="ground-track" id="ground-track">
+          <div class="ground-details" id="ground-details"></div>
+        </div>
+      </div>
+
+      <div class="entity-layer">
+        <!-- Zombie group — ENHANCED CSS Character -->
+        <div class="zombie-group" id="zombie-group">
+          <div class="zombie-char" id="zombie-char">
+            <div class="zombie-body-wrap" id="zombie-body-wrap">
+              <div class="zombie-shadow"></div>
+
+              <!-- ENHANCED ZOMBIE: Weapon hand -->
+              <div class="zomb-weapon" id="zomb-weapon">
+                <div class="zomb-weapon-stick"></div>
+                <div class="zomb-weapon-head"></div>
+              </div>
+
+              <!-- Arms -->
+              <div class="zomb-arm zomb-arm-l" id="zomb-arm-l">
+                <div class="zomb-hand zomb-hand-l"></div>
+              </div>
+              <div class="zomb-arm zomb-arm-r" id="zomb-arm-r">
+                <div class="zomb-hand zomb-hand-r"></div>
+              </div>
+
+              <div class="zomb-body">
+                <!-- Enhanced torso with ragged clothes -->
+                <div class="zomb-torso">
+                  <div class="zomb-torso-rip ztr1"></div>
+                  <div class="zomb-torso-rip ztr2"></div>
+                  <div class="zomb-collar"></div>
+                </div>
+
+                <!-- Enhanced head -->
+                <div class="zomb-head" id="zomb-head">
+                  <!-- Messy hair with spikes -->
+                  <div class="zomb-hair-back"></div>
+                  <div class="zomb-hair-spike zhs1"></div>
+                  <div class="zomb-hair-spike zhs2"></div>
+                  <div class="zomb-hair-spike zhs3"></div>
+                  <div class="zomb-hair-spike zhs4"></div>
+
+                  <div class="zomb-face">
+                    <!-- Glowing hollow eyes -->
+                    <div class="zomb-eye zomb-eye-l">
+                      <div class="zomb-eye-glow"></div>
+                    </div>
+                    <div class="zomb-eye zomb-eye-r">
+                      <div class="zomb-eye-glow"></div>
+                    </div>
+                    <!-- Decayed nose -->
+                    <div class="zomb-nose"></div>
+                    <!-- Jagged mouth with teeth -->
+                    <div class="zomb-mouth">
+                      <div class="zomb-tooth zt1"></div>
+                      <div class="zomb-tooth zt2"></div>
+                      <div class="zomb-tooth zt3"></div>
+                    </div>
+                    <!-- Scar / wound marks -->
+                    <div class="zomb-scar zomb-scar-main"></div>
+                    <div class="zomb-scar zomb-scar-2"></div>
+                    <!-- Ooze drip -->
+                    <div class="zomb-drip"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Enhanced legs with ragged pants -->
+              <div class="zomb-legs">
+                <div class="zomb-leg zomb-leg-l">
+                  <div class="zomb-boot zomb-boot-l"></div>
+                </div>
+                <div class="zomb-leg zomb-leg-r">
+                  <div class="zomb-boot zomb-boot-r"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="zombie-name" id="zombie-name">Forest Zombie</div>
+          <div class="entity-hp-bar">
+            <div class="entity-hp-fill zombie-hp" id="zombie-hp-fill"></div>
+          </div>
+        </div>
+
+        <!-- Princess (FULLY ENHANCED & MORE DETAILED) -->
+        <div class="princess-wrapper" id="princess-wrapper">
+          <div class="princess-char" id="princess-char">
+            <div class="princess-body-wrap">
+              <div class="princess-shadow"></div>
+
+              <!-- Magic aura glow behind princess -->
+              <div class="prin-aura"></div>
+
+              <!-- Wand with glowing star + trails -->
+              <div class="prin-wand">
+                <div class="wand-body"></div>
+                <div class="wand-star"></div>
+                <div class="wand-ring wr1"></div>
+                <div class="wand-ring wr2"></div>
+                <div class="wand-sparkles">
+                  <div class="ws ws1"></div>
+                  <div class="ws ws2"></div>
+                  <div class="ws ws3"></div>
+                  <div class="ws ws4"></div>
+                  <div class="ws ws5"></div>
+                </div>
+              </div>
+
+              <!-- Shield arm (left) -->
+              <div class="prin-shield">
+                <div class="shield-body">
+                  <div class="shield-emblem"></div>
+                </div>
+              </div>
+
+              <!-- HEAD -->
+              <div class="prin-head">
+                <!-- Crown (more detailed) -->
+                <div class="prin-crown">
+                  <div class="crown-base"></div>
+                  <div class="crown-point cp1"></div>
+                  <div class="crown-point cp2"></div>
+                  <div class="crown-point cp3"></div>
+                  <div class="crown-gem c-gem1"></div>
+                  <div class="crown-gem c-gem2"></div>
+                  <div class="crown-gem c-gem3"></div>
+                  <!-- Crown stars -->
+                  <div class="crown-star cs1">✦</div>
+                  <div class="crown-star cs2">✦</div>
+                </div>
+
+                <!-- Hair (longer, with ribbons) -->
+                <div class="prin-hair-back"></div>
+                <div class="prin-hair-front"></div>
+                <div class="prin-hair-side prin-hair-side-l"></div>
+                <div class="prin-hair-side prin-hair-side-r"></div>
+                <!-- Hair ribbons -->
+                <div class="prin-ribbon prin-ribbon-l"></div>
+                <div class="prin-ribbon prin-ribbon-r"></div>
+                <!-- Long flowing hair -->
+                <div class="prin-hair-long"></div>
+
+                <!-- FACE -->
+                <div class="prin-face">
+                  <!-- Eyes with lashes & shine -->
+                  <div class="prin-eye prin-eye-l">
+                    <div class="eye-lash"></div>
+                    <div class="eye-iris"></div>
+                    <div class="eye-shine"></div>
+                    <div class="eye-shine2"></div>
+                  </div>
+                  <div class="prin-eye prin-eye-r">
+                    <div class="eye-lash"></div>
+                    <div class="eye-iris"></div>
+                    <div class="eye-shine"></div>
+                    <div class="eye-shine2"></div>
+                  </div>
+                  <!-- Brows -->
+                  <div class="prin-brow prin-brow-l"></div>
+                  <div class="prin-brow prin-brow-r"></div>
+                  <!-- Blush cheeks -->
+                  <div class="prin-blush prin-blush-l"></div>
+                  <div class="prin-blush prin-blush-r"></div>
+                  <!-- Nose & mouth -->
+                  <div class="prin-nose"></div>
+                  <div class="prin-mouth">
+                    <div class="mouth-smile"></div>
+                    <div class="mouth-teeth"></div>
+                  </div>
+                  <!-- Earrings -->
+                  <div class="prin-earring prin-earring-l"></div>
+                  <div class="prin-earring prin-earring-r"></div>
+                </div>
+              </div>
+
+              <!-- BODY -->
+              <div class="prin-body">
+                <div class="prin-torso">
+                  <div class="torso-ribbon"></div>
+                  <div class="torso-detail"></div>
+                  <div class="torso-collar"></div>
+                  <div class="torso-gem"></div>
+                </div>
+                <!-- Arms -->
+                <div class="prin-arm prin-arm-l">
+                  <div class="prin-glove glove-l"></div>
+                </div>
+                <div class="prin-arm prin-arm-r">
+                  <div class="prin-glove glove-r"></div>
+                </div>
+                <!-- Dress with layered ruffles -->
+                <div class="prin-dress">
+                  <div class="dress-layer dl1"></div>
+                  <div class="dress-layer dl2"></div>
+                  <div class="dress-ruffle dr1"></div>
+                  <div class="dress-ruffle dr2"></div>
+                  <div class="dress-sparkle ds1">✦</div>
+                  <div class="dress-sparkle ds2">✦</div>
+                  <div class="dress-sparkle ds3">✦</div>
+                  <div class="dress-gem dg1"></div>
+                  <div class="dress-gem dg2"></div>
+                </div>
+              </div>
+
+              <!-- Legs with shoes -->
+              <div class="prin-legs">
+                <div class="prin-leg prin-leg-l">
+                  <div class="prin-shoe shoe-l">
+                    <div class="shoe-bow"></div>
+                  </div>
+                </div>
+                <div class="prin-leg prin-leg-r">
+                  <div class="prin-shoe shoe-r">
+                    <div class="shoe-bow"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="entity-hp-bar">
+            <div class="entity-hp-fill princess-hp" id="princess-hp-fill"></div>
+          </div>
+        </div>
+
+        <!-- Castle (far right) -->
+        <div class="castle-wrapper" id="castle-wrapper">
+          <div class="castle-char">
+            <div class="castle-tower castle-tower-l"></div>
+            <div class="castle-main">
+              <div class="castle-gate"></div>
+              <div class="castle-window cw1"></div>
+              <div class="castle-window cw2"></div>
+              <div class="castle-flag"></div>
+            </div>
+            <div class="castle-tower castle-tower-r"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="battle-fx" id="battle-fx"></div>
+    </div>
+
+    <!-- Progress bar -->
+    <div class="progress-wrap">
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+        <div class="progress-icon">👸</div>
+      </div>
+      <span class="progress-label">🏃‍♀️ Progress to Castle 🏰</span>
+    </div>
+
+    <div class="status-msg" id="status-msg"></div>
+
+    <!-- NEXT LEVEL BUTTON -->
+    <div id="next-level-overlay" class="next-level-overlay hidden">
+      <div class="next-level-box">
+        <div class="nl-sparkles">✨ ✨ ✨</div>
+        <div class="nl-princess-anim">👸</div>
+        <h2 class="nl-title" id="nl-title">Level 1 Clear!</h2>
+        <p class="nl-msg" id="nl-msg">The princess defeated all enemies!</p>
+        <div class="nl-score">Score: <span id="nl-score">0</span></div>
+        <div class="nl-lives-bonus" id="nl-lives-bonus"></div>
+        <button class="btn-next-level" id="btn-next-level" onclick="GameEngine.goNextLevel()">
+          Next Level →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CHALLENGE MODAL ===== -->
+  <div id="challenge-overlay" class="overlay hidden">
+    <div class="challenge-box" id="challenge-box">
+      <div class="challenge-header">
+        <div class="ch-monster-icon" id="ch-monster">
+          <!-- Enhanced mini zombie in modal -->
+          <div class="ch-mini-zombie">
+            <div class="cmz-hair">
+              <div class="cmz-spike cms1"></div>
+              <div class="cmz-spike cms2"></div>
+              <div class="cmz-spike cms3"></div>
+            </div>
+            <div class="cmz-head">
+              <div class="cmz-eye cme-l"></div>
+              <div class="cmz-eye cme-r"></div>
+              <div class="cmz-mouth-sm"></div>
+            </div>
+            <div class="cmz-body">
+              <div class="cmz-rip"></div>
+            </div>
+            <div class="cmz-arm cmz-arm-l"></div>
+            <div class="cmz-arm cmz-arm-r"></div>
+          </div>
+        </div>
+        <div class="ch-meta">
+          <span class="badge-type" id="ch-type-badge">Grammar</span>
+          <span class="badge-level" id="ch-level-badge">Level 1</span>
+        </div>
+        <div class="ch-timer">
+          <svg class="timer-svg" viewBox="0 0 44 44">
+            <circle cx="22" cy="22" r="18" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="4"/>
+            <circle cx="22" cy="22" r="18" fill="none" stroke="#e91e8c" stroke-width="4"
+                    stroke-dasharray="113" stroke-dashoffset="0"
+                    stroke-linecap="round" transform="rotate(-90 22 22)"
+                    id="timer-circle"/>
+          </svg>
+          <span id="timer-count">30</span>
+        </div>
+      </div>
+
+      <div class="q-progress">
+        Question <span id="q-current">1</span> of <span id="q-total">3</span>
+        <div class="q-dots" id="q-dots"></div>
+      </div>
+
+      <div class="challenge-body">
+        <div id="audio-section" class="hidden">
+          <button class="listen-btn" id="listen-btn" onclick="GameEngine.playListenAudio()">
+            🔊 Listen
+          </button>
+          <div class="audio-wave" id="audio-wave">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+        <h3 class="ch-prompt" id="ch-prompt"></h3>
+        <div class="mcq-grid" id="ch-content"></div>
+      </div>
+
+      <div class="ch-feedback" id="ch-feedback"></div>
+
+      <div class="ch-actions">
+        <button class="btn-submit" id="btn-submit" onclick="GameEngine.submitAnswer()">
+          ✅ Submit Answer
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== RESULT FEEDBACK ===== -->
+  <div id="result-overlay" class="overlay hidden">
+    <div class="result-box">
+      <div class="result-emoji" id="result-emoji">🎉</div>
+      <h2 class="result-title" id="result-title">Correct!</h2>
+      <p class="result-msg" id="result-msg"></p>
+      <div class="result-score" id="result-score"></div>
+      <p class="result-explain" id="result-explanation"></p>
+      <button class="btn-continue" id="btn-result-continue" onclick="GameEngine.continueAfterResult()">
+        Continue →
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== GAME OVER ===== -->
+  <div id="screen-gameover" class="screen">
+    <div class="go-bg-anim"></div>
+    <div class="go-wrap">
+      <div class="go-zombie-army">
+        <!-- Enhanced game-over zombies -->
+        <div class="go-zomb-char g1">
+          <div class="go-zomb-inner">
+            <div class="gzh">
+              <div class="gz-hair-sp gz-sp1"></div>
+              <div class="gz-hair-sp gz-sp2"></div>
+              <div class="gz-eye gze-l"></div>
+              <div class="gz-eye gze-r"></div>
+              <div class="gz-teeth"></div>
+            </div>
+            <div class="gzb">
+              <div class="gz-rip"></div>
+            </div>
+            <div class="gz-arm gz-arm-l"></div>
+            <div class="gz-arm gz-arm-r"></div>
+          </div>
+        </div>
+        <div class="go-zomb-char g2">
+          <div class="go-zomb-inner">
+            <div class="gzh">
+              <div class="gz-hair-sp gz-sp1"></div>
+              <div class="gz-hair-sp gz-sp2"></div>
+              <div class="gz-hair-sp gz-sp3"></div>
+              <div class="gz-eye gze-l"></div>
+              <div class="gz-eye gze-r"></div>
+              <div class="gz-teeth"></div>
+            </div>
+            <div class="gzb">
+              <div class="gz-rip"></div>
+            </div>
+            <div class="gz-arm gz-arm-l"></div>
+            <div class="gz-arm gz-arm-r"></div>
+          </div>
+        </div>
+        <div class="go-zomb-char g3">
+          <div class="go-zomb-inner">
+            <div class="gzh">
+              <div class="gz-hair-sp gz-sp1"></div>
+              <div class="gz-hair-sp gz-sp2"></div>
+              <div class="gz-eye gze-l"></div>
+              <div class="gz-eye gze-r"></div>
+              <div class="gz-teeth"></div>
+            </div>
+            <div class="gzb">
+              <div class="gz-rip"></div>
+            </div>
+            <div class="gz-arm gz-arm-l"></div>
+            <div class="gz-arm gz-arm-r"></div>
+          </div>
+        </div>
+      </div>
+      <h1 class="go-title">Game Over!</h1>
+      <p class="go-msg">The zombies caught the princess... 😱</p>
+      <div class="go-score">Final Score: <span id="final-score-go">0</span></div>
+      <div class="go-btns">
+        <button class="btn-play glow-pulse" onclick="GameEngine.restartGame()">🔄 Play Again!</button>
+        <button class="btn-howto" onclick="GameEngine.showSplash()">🏠 Main Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== VICTORY ===== -->
+  <div id="screen-victory" class="screen">
+    <div class="victory-confetti" id="confetti-rain"></div>
+    <div class="v-bg-glow"></div>
+    <div class="v-wrap">
+      <div class="v-castle-char">
+        <div class="vc-tower vc-tower-l"></div>
+        <div class="vc-main"><div class="vc-gate"></div><div class="vc-flag"></div></div>
+        <div class="vc-tower vc-tower-r"></div>
+      </div>
+      <!-- Enhanced victory princess -->
+      <div class="v-princess-char">
+        <div class="vp-aura"></div>
+        <div class="vp-wand">
+          <div class="vp-wand-star">★</div>
+          <div class="vp-wand-ring vwr1"></div>
+          <div class="vp-wand-ring vwr2"></div>
+        </div>
+        <div class="vp-head">
+          <div class="vp-crown">
+            <div class="vp-crown-gem vcg1"></div>
+            <div class="vp-crown-gem vcg2"></div>
+            <div class="vp-crown-gem vcg3"></div>
+          </div>
+          <div class="vp-hair-back"></div>
+          <div class="vp-hair-long"></div>
+          <div class="vp-eye vp-eye-l">
+            <div class="vp-eye-shine"></div>
+          </div>
+          <div class="vp-eye vp-eye-r">
+            <div class="vp-eye-shine"></div>
+          </div>
+          <div class="vp-blush-l"></div>
+          <div class="vp-blush-r"></div>
+          <div class="vp-smile"></div>
+        </div>
+        <div class="vp-body">
+          <div class="vp-torso-gem"></div>
+        </div>
+        <div class="vp-dress">
+          <div class="vp-dress-layer"></div>
+          <div class="vp-dress-sparkle">✦</div>
+        </div>
+      </div>
+      <h1 class="v-title">You Made It!</h1>
+      <p class="v-msg">🎊 The Princess is safe in the magical castle! 🎊</p>
+      <div class="v-cards">
+        <div class="v-card"><span class="vc-label">Total Score</span><span class="vc-val" id="final-score-win">0</span></div>
+        <div class="v-card"><span class="vc-label">Lives Left</span><span class="vc-val" id="final-lives-win">❤️</span></div>
+        <div class="v-card"><span class="vc-label">Rating</span><span class="vc-val" id="star-rating">⭐</span></div>
+      </div>
+      <div class="v-btns">
+        <button class="btn-play glow-pulse" onclick="GameEngine.restartGame()">🔄 Play Again!</button>
+        <button class="btn-howto" onclick="GameEngine.showSplash()">🏠 Main Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="inggris.js"></script>
+</body>
+</html>
